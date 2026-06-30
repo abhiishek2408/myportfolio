@@ -123,8 +123,8 @@ const Home = () => {
           className="relative group w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96"
           variants={itemVariants}
           style={{
-            x: (mousePosition.x - window.innerWidth / 2) * 0.02,
-            y: (mousePosition.y - window.innerHeight / 2) * 0.02,
+            x: typeof window !== 'undefined' ? (mousePosition.x - window.innerWidth / 2) * 0.02 : 0,
+            y: typeof window !== 'undefined' ? (mousePosition.y - window.innerHeight / 2) * 0.02 : 0,
           }}
         >
           {/* Rotating frame */}

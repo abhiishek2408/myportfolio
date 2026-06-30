@@ -1,0 +1,26 @@
+[
+  {
+    "route": "/",
+    "firstLoadUncompressedJsBytes": 1129061,
+    "firstLoadChunkPaths": [
+      ".next\\static\\chunks\\2-7yntum9kd-s.js",
+      ".next\\static\\chunks\\27jzavok993gm.js",
+      ".next\\static\\chunks\\3xia51-z7-fof.js",
+      ".next\\static\\chunks\\2ya2u-0_9sa9p.js",
+      ".next\\static\\chunks\\1r24hfup_cmv8.js",
+      ".next\\static\\chunks\\14e_kdei2lh44.js",
+      ".next\\static\\chunks\\turbopack-0u8clowluzdy2.js"
+    ]
+  },
+  {
+    "route": "/_not-found",
+    "firstLoadUncompressedJsBytes": 516817,
+    "firstLoadChunkPaths": [
+      ".next\\static\\chunks\\2-7yntum9kd-s.js",
+      ".next\\static\\chunks\\2ya2u-0_9sa9p.js",
+      ".next\\static\\chunks\\1r24hfup_cmv8.js",
+      ".next\\static\\chunks\\14e_kdei2lh44.js",
+      ".next\\static\\chunks\\turbopack-0u8clowluzdy2.js"
+    ]
+  }
+]

@@ -1,0 +1,3 @@
+module.exports=[29658,a=>{a.v("/_next/static/media/mypic.3p7325t1buo9s.jpg"+(globalThis.NEXT_CLIENT_ASSET_SUFFIX||""))},21539,a=>{a.v("/_next/static/media/NewsWeb.3w_h05vn7s49z.png"+(globalThis.NEXT_CLIENT_ASSET_SUFFIX||""))},95291,a=>{a.v("/_next/static/media/RestroWeb.0pl9lth8es-mu.png"+(globalThis.NEXT_CLIENT_ASSET_SUFFIX||""))},60176,a=>{a.v("/_next/static/media/Library.257zl7id18wmb.jpeg"+(globalThis.NEXT_CLIENT_ASSET_SUFFIX||""))},32399,a=>{a.v("/_next/static/media/Puzzle.3hkajp6_r2jd4.jpg"+(globalThis.NEXT_CLIENT_ASSET_SUFFIX||""))}];
+
+//# sourceMappingURL=src_image_005ok6d._.js.map
