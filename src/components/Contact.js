@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaPaperPlane, FaGithub, FaLinkedinIn } from 'react-icons/fa';
+import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaPaperPlane, FaGithub, FaLinkedinIn, FaArrowDown } from 'react-icons/fa';
 
 const EMAIL = 'abhishekydv2408@gmail.com';
 
@@ -103,8 +103,8 @@ const Contact = () => {
                 >
                   <FaLinkedinIn />
                 </a>
-                <span className="font-hand text-xl text-[#bc4420] dark:text-[#e07b4e] ml-2 -rotate-1">
-                  pick whichever you like ↓
+                <span className="inline-flex items-center gap-1.5 font-hand text-xl text-[#bc4420] dark:text-[#e07b4e] ml-2 -rotate-1">
+                  pick whichever you like <FaArrowDown className="text-xs" />
                 </span>
               </div>
             </div>
@@ -120,7 +120,7 @@ const Contact = () => {
           >
             <form
               onSubmit={handleSubmit}
-              className="rounded-lg border border-[#ddd2bd] dark:border-[#3b332a] bg-[#fffdf8] dark:bg-[#211b16] p-7 sm:p-9 shadow-[0_10px_30px_rgba(33,26,19,0.06)]"
+              className="rounded-lg border border-[#ddd2bd] dark:border-[#3b332a] bg-white dark:bg-[#211b16] p-7 sm:p-9 shadow-[0_10px_30px_rgba(33,26,19,0.06)]"
             >
               <p className="font-display text-2xl font-semibold text-[#211a13] dark:text-[#ede5d6] mb-1">
                 Or drop a message

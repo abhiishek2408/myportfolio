@@ -91,7 +91,7 @@ const Projects = () => {
             >
               {/* screenshot in a plain browser frame */}
               <div className={i % 2 === 1 ? 'lg:order-2' : ''}>
-                <div className="rounded-lg overflow-hidden border border-[#ddd2bd] dark:border-[#3b332a] bg-[#fffdf8] dark:bg-[#211b16] shadow-[0_12px_32px_rgba(33,26,19,0.08)] group">
+                <div className="rounded-lg overflow-hidden border border-[#ddd2bd] dark:border-[#3b332a] bg-white dark:bg-[#211b16] shadow-[0_12px_32px_rgba(33,26,19,0.08)] group">
                   <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#e7ddc9] dark:border-[#3b332a]">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#d8cbb0] dark:bg-[#4a4238]" />
                     <span className="w-2.5 h-2.5 rounded-full bg-[#d8cbb0] dark:bg-[#4a4238]" />

@@ -6,7 +6,7 @@ import {
   SiNodedotjs, SiExpress, SiLaravel, SiDjango, SiMysql, SiPostgresql, SiMongodb,
   SiGit, SiDocker, SiPostman, SiFigma, SiFramer, SiCanva,
 } from 'react-icons/si';
-import { FaJava } from 'react-icons/fa';
+import { FaJava, FaArrowRight } from 'react-icons/fa';
 import InternshipTraining from './InternshipTraining';
 
 const toolbox = [
@@ -111,19 +111,19 @@ const About = () => {
             </div>
 
             {/* currently note */}
-            <div className="mt-10 border-2 border-dashed border-[#cbbb9d] dark:border-[#3b332a] rounded-lg p-6 bg-[#fffdf8]/60 dark:bg-[#211b16]/60">
+            <div className="mt-10 border-2 border-dashed border-[#cbbb9d] dark:border-[#3b332a] rounded-lg p-6 bg-white/70 dark:bg-[#211b16]/60">
               <p className="font-label text-[11px] text-[#bc4420] dark:text-[#e07b4e] mb-4">Right now</p>
               <ul className="space-y-3 text-[15px] text-[#4a4238] dark:text-[#cbc1ae]">
                 <li className="flex gap-3">
-                  <span className="text-[#bc4420] dark:text-[#e07b4e] mt-0.5">→</span>
+                  <FaArrowRight className="text-[#bc4420] dark:text-[#e07b4e] text-[11px] mt-1.5 shrink-0" />
                   Final-year projects and placement prep at LPU
                 </li>
                 <li className="flex gap-3">
-                  <span className="text-[#bc4420] dark:text-[#e07b4e] mt-0.5">→</span>
+                  <FaArrowRight className="text-[#bc4420] dark:text-[#e07b4e] text-[11px] mt-1.5 shrink-0" />
                   Going deeper into how systems scale (and fail)
                 </li>
                 <li className="flex gap-3 items-start">
-                  <span className="text-[#bc4420] dark:text-[#e07b4e] mt-0.5">→</span>
+                  <FaArrowRight className="text-[#bc4420] dark:text-[#e07b4e] text-[11px] mt-1.5 shrink-0" />
                   Cricket on weekends
                   <GiCricketBat className="text-lg text-[#6f6455] dark:text-[#a79b89] shrink-0" />
                 </li>
@@ -139,7 +139,7 @@ const About = () => {
             transition={{ duration: 0.55, delay: 0.1 }}
             className="lg:col-span-6"
           >
-            <div className="rounded-lg border border-[#ddd2bd] dark:border-[#3b332a] bg-[#fffdf8] dark:bg-[#211b16] p-7 shadow-[0_10px_30px_rgba(33,26,19,0.06)]">
+            <div className="rounded-lg border border-[#ddd2bd] dark:border-[#3b332a] bg-white dark:bg-[#211b16] p-7 shadow-[0_10px_30px_rgba(33,26,19,0.06)]">
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-7">
                 <h3 className="font-display text-2xl font-semibold text-[#211a13] dark:text-[#ede5d6]">My toolbox</h3>
                 <span className="font-hand text-xl text-[#bc4420] dark:text-[#e07b4e] -rotate-1">only things I&apos;ve actually used</span>

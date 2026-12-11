@@ -142,7 +142,7 @@ const Home = () => {
             </svg>
           </div>
 
-          <div className="relative bg-[#fffdf8] dark:bg-[#211b16] p-3.5 pb-4 shadow-[0_18px_40px_rgba(33,26,19,0.16)] border border-[#e7ddc9] dark:border-[#3b332a] rotate-[-2deg] hover:rotate-0 transition-transform duration-500">
+          <div className="relative bg-white dark:bg-[#211b16] p-3.5 pb-4 shadow-[0_18px_40px_rgba(33,26,19,0.16)] border border-[#e7ddc9] dark:border-[#3b332a] rotate-[-2deg] hover:rotate-0 transition-transform duration-500">
             <div className="tape absolute -top-3 left-8 w-24 h-6 -rotate-6 z-10" />
             <div className="tape absolute -top-3 right-8 w-24 h-6 rotate-3 z-10" />
             <img

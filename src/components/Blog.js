@@ -66,7 +66,7 @@ const Blog = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: i * 0.06 }}
-              className="group grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline py-7 px-3 -mx-3 rounded-md border-t border-[#ddd2bd] dark:border-[#3b332a] last:border-b no-underline hover:bg-[#fffdf8] dark:hover:bg-[#211b16] transition-colors"
+              className="group grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline py-7 px-3 -mx-3 rounded-md border-t border-[#ddd2bd] dark:border-[#3b332a] last:border-b no-underline hover:bg-white dark:hover:bg-[#211b16] transition-colors"
             >
               <div className="md:col-span-2 flex md:block items-center gap-3">
                 <span className="font-label text-[11px] text-[#6f6455] dark:text-[#a79b89]">{note.date}</span>

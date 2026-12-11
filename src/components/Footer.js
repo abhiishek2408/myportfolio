@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaGithub, FaLinkedinIn, FaEnvelope, FaArrowUp } from 'react-icons/fa';
+import { FaGithub, FaLinkedinIn, FaEnvelope, FaArrowUp, FaArrowRight } from 'react-icons/fa';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -71,7 +71,10 @@ const Footer = () => {
         </div>
 
         <div className="mt-14 pt-6 border-t border-[#ede5d6]/15 flex flex-col sm:flex-row justify-between gap-3 text-sm text-[#a79b89]">
-          <p>© {currentYear} Abhishek Yadav · Ghazipur, UP → Punjab</p>
+          <p className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-1">
+            © {currentYear} Abhishek Yadav <span aria-hidden="true">·</span> Ghazipur, UP
+            <FaArrowRight className="text-[10px] text-[#e07b4e]" aria-label="to" /> Punjab
+          </p>
           <p className="font-hand text-lg text-[#a79b89]">built with React, debugged with patience</p>
         </div>
       </div>

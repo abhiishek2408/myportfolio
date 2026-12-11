@@ -106,7 +106,7 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden overflow-hidden bg-[#fffdf8] dark:bg-[#211b16] border-b border-[#ddd2bd] dark:border-[#3b332a]"
+            className="md:hidden overflow-hidden bg-white dark:bg-[#211b16] border-b border-[#ddd2bd] dark:border-[#3b332a]"
           >
             <div className="px-6 py-4 flex flex-col">
               {menuItems.map((item) => (
