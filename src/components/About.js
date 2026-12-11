@@ -64,7 +64,7 @@ const education = [
 
 const About = () => {
   return (
-    <section className="relative w-full py-24">
+    <section className="relative w-full py-16">
       <div className="max-w-6xl mx-auto px-6">
         {/* header */}
         <motion.div

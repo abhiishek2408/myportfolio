@@ -27,7 +27,7 @@ const Contact = () => {
     'w-full bg-transparent border-b border-[#cbbb9d] dark:border-[#3b332a] py-2.5 text-[16px] text-[#211a13] dark:text-[#ede5d6] placeholder-[#a99c86] dark:placeholder-[#6f6455] focus:outline-none focus:border-[#bc4420] dark:focus:border-[#e07b4e] transition-colors';
 
   return (
-    <section className="relative w-full py-24">
+    <section className="relative w-full py-16">
       <div className="max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

@@ -24,7 +24,7 @@ const steps = [
 
 const Workflow = () => {
   return (
-    <section className="relative w-full py-24">
+    <section className="relative w-full py-16">
       <div className="max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
