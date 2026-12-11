@@ -1,189 +1,193 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaPaperPlane, FaCheckCircle, FaUser, FaAt, FaComment } from 'react-icons/fa';
+import { motion } from 'framer-motion';
+import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaPaperPlane, FaGithub, FaLinkedinIn } from 'react-icons/fa';
+
+const EMAIL = 'abhishekydv2408@gmail.com';
+
+const contactItems = [
+  { icon: <FaEnvelope />, label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
+  { icon: <FaPhoneAlt />, label: 'Phone', value: '+91 93059 63544', href: 'tel:+919305963544' },
+  { icon: <FaMapMarkerAlt />, label: 'Based in', value: 'Ghazipur, UP · currently Punjab (LPU)' },
+];
 
 const Contact = () => {
-  const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [isFocused, setIsFocused] = useState('');
+  const [sent, setSent] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitted(true);
-    setFormData({ name: '', email: '', message: '' });
-    setTimeout(() => setIsSubmitted(false), 5000);
+    const subject = encodeURIComponent(`Hello from your portfolio — ${formData.name}`);
+    const body = encodeURIComponent(`${formData.message}\n\n— ${formData.name} (${formData.email})`);
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    setSent(true);
+    setTimeout(() => setSent(false), 6000);
   };
 
-  const contactItems = [
-    { icon: <FaEnvelope />, label: "Email", val: "abhishekydv2408@gmail.com", color: "text-purple-500", bg: "bg-purple-500/10" },
-    { icon: <FaPhoneAlt />, label: "Phone", val: "+91 9305963544", color: "text-pink-500", bg: "bg-pink-500/10" },
-    { icon: <FaMapMarkerAlt />, label: "Location", val: "Ghazipur, UP, India", color: "text-cyan-500", bg: "bg-cyan-500/10" }
-  ];
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-  };
+  const inputCls =
+    'w-full bg-transparent border-b border-[#cbbb9d] dark:border-[#3b332a] py-2.5 text-[16px] text-[#211a13] dark:text-[#ede5d6] placeholder-[#a99c86] dark:placeholder-[#6f6455] focus:outline-none focus:border-[#bc4420] dark:focus:border-[#e07b4e] transition-colors';
 
   return (
-    <section id="contact" className="relative w-full py-10 bg-slate-50 dark:bg-[#1a1a1a] transition-colors duration-500">
-      {/* Background Decor */}
-      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-purple-600/5 blur-[120px] rounded-full"></div>
-      <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-pink-600/5 blur-[120px] rounded-full"></div>
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <motion.div 
-          className="text-center mb-8 space-y-3"
+    <section className="relative w-full py-24">
+      <div className="max-w-6xl mx-auto px-6">
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-12"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-200 dark:bg-white/5 text-slate-500 font-bold text-xs uppercase tracking-[0.3em] mb-4">
-            <FaPaperPlane /> Connectivity Hub
-          </div>
-          <h2 className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white leading-tight">
-            Let's Start a <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600 font-black">Conversation</span>
+          <p className="font-label text-xs text-[#bc4420] dark:text-[#e07b4e] mb-3">05 — Contact</p>
+          <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#211a13] dark:text-[#ede5d6]">
+            Say hello
           </h2>
-          <p className="max-w-2xl mx-auto text-slate-500 font-medium">
-            Interested in collaborating or just want to say hi? My inbox is always open. Let's create something extraordinary together.
+          <p className="mt-4 text-[17px] leading-relaxed text-[#6f6455] dark:text-[#a79b89] max-w-xl">
+            An internship, a project idea, or just want to talk cricket over chai?
+            My inbox is open — I usually reply within a day, usually after classes.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left: Contact Details */}
-          <motion.div 
-            className="lg:col-span-5 space-y-6"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          {/* direct details */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-5"
           >
-            {contactItems.map((item, i) => (
-              <motion.div 
-                key={i}
-                variants={cardVariants}
-                className="group p-4 px-5 bg-slate-200 dark:bg-[#242424] rounded-2xl  flex items-center gap-4 transition-all duration-300 hover:bg-purple-500/5"
-              >
-                <div className={`w-16 h-16 ${item.bg} ${item.color} rounded-2xl flex items-center justify-center text-2xl transition-transform group-hover:rotate-12`}>
-                  {item.icon}
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{item.label}</h4>
-                  <p className="text-lg font-bold text-slate-900 dark:text-white transition-colors group-hover:text-purple-500">{item.val}</p>
-                </div>
-              </motion.div>
-            ))}
-
-            {/* <div className="p-8 bg-slate-100 dark:bg-[#242424] glass-dark rounded-[2.5rem] border border-slate-400 dark:border-white/30 mt-8">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Wanna jump on a call?</h3>
-              <p className="text-slate-500 text-sm leading-relaxed mb-6">
-                I'm currently available for freelance work and full-time positions. Let's discuss your project and see how I can help.
-              </p>
-              <div className="flex -space-x-3">
-                {[1, 2, 3].map((_, i) => (
-                  <div key={i} className="w-10 h-10 rounded-full border-2 border-slate-950 bg-slate-800 flex items-center justify-center text-slate-400 text-xs font-bold">
-                    {i === 2 ? 'JD' : i === 1 ? 'AK' : 'AY'}
+            <div>
+              {contactItems.map((item) => {
+                const inner = (
+                  <>
+                    <span className="w-11 h-11 shrink-0 flex items-center justify-center rounded-md border border-[#ddd2bd] dark:border-[#3b332a] text-[#bc4420] dark:text-[#e07b4e] text-base">
+                      {item.icon}
+                    </span>
+                    <span>
+                      <span className="block font-label text-[10px] text-[#6f6455] dark:text-[#a79b89] mb-1">{item.label}</span>
+                      <span className="block text-[16px] font-medium text-[#211a13] dark:text-[#ede5d6] break-all">
+                        {item.value}
+                      </span>
+                    </span>
+                  </>
+                );
+                return item.href ? (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="flex items-center gap-4 py-5 border-t border-[#ddd2bd] dark:border-[#3b332a] no-underline group"
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  <div key={item.label} className="flex items-center gap-4 py-5 border-t border-[#ddd2bd] dark:border-[#3b332a]">
+                    {inner}
                   </div>
-                ))}
+                );
+              })}
+              <div className="py-5 border-t border-b border-[#ddd2bd] dark:border-[#3b332a] flex items-center gap-2.5">
+                <a
+                  href="https://github.com/abhiishek2408"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="w-10 h-10 flex items-center justify-center rounded-full border border-[#211a13]/25 dark:border-[#ede5d6]/25 text-[#211a13] dark:text-[#ede5d6] hover:bg-[#211a13] hover:text-[#f6f1e7] dark:hover:bg-[#ede5d6] dark:hover:text-[#171310] transition-all"
+                >
+                  <FaGithub />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/abhishek-yadav-829212257/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="w-10 h-10 flex items-center justify-center rounded-full border border-[#211a13]/25 dark:border-[#ede5d6]/25 text-[#211a13] dark:text-[#ede5d6] hover:bg-[#211a13] hover:text-[#f6f1e7] dark:hover:bg-[#ede5d6] dark:hover:text-[#171310] transition-all"
+                >
+                  <FaLinkedinIn />
+                </a>
+                <span className="font-hand text-xl text-[#bc4420] dark:text-[#e07b4e] ml-2 -rotate-1">
+                  pick whichever you like ↓
+                </span>
               </div>
-              <div className="mt-4 text-xs text-slate-400 font-bold">Join 50+ satisfied clients</div>
-            </div> */}
+            </div>
           </motion.div>
 
-          {/* Right: Modern Form */}
-          <motion.div 
-            className="lg:col-span-7"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+          {/* form — opens the visitor's mail app, no black hole */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.55, delay: 0.1 }}
+            className="lg:col-span-7"
           >
-            <div className="p-6 md:p-8 bg-slate-200 dark:bg-[#242424] bglass-dark rounded-[2.5rem]  hover:bg-purple-500/5 transition-all duration-500 group relative overflow-hidden shadow-none">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-purple-600/10 blur-3xl rounded-full"></div>
-              
-              <AnimatePresence>
-                {isSubmitted && (
-                  <motion.div 
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center p-12 text-center"
-                  >
-                    <FaCheckCircle className="text-6xl text-green-500 mb-6 animate-bounce" />
-                    <h3 className="text-3xl font-black text-white mb-2">Message Dispatched!</h3>
-                    <p className="text-slate-400 font-medium">Thank you for reaching out. I'll get back to you within 24 hours.</p>
-                    <button 
-                      onClick={() => setIsSubmitted(false)}
-                      className="mt-6 text-[10px] font-black uppercase tracking-widest text-purple-500 underline"
-                    >
-                      Send another message
-                    </button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-lg border border-[#ddd2bd] dark:border-[#3b332a] bg-[#fffdf8] dark:bg-[#211b16] p-7 sm:p-9 shadow-[0_10px_30px_rgba(33,26,19,0.06)]"
+            >
+              <p className="font-display text-2xl font-semibold text-[#211a13] dark:text-[#ede5d6] mb-1">
+                Or drop a message
+              </p>
+              <p className="text-sm text-[#6f6455] dark:text-[#a79b89] mb-8">
+                This opens your mail app with everything filled in — nothing gets lost in a form void.
+              </p>
 
-              <form className="space-y-6" onSubmit={handleSubmit}>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-3">
-                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-4">Your Identity</label>
-                    <div className={`relative flex items-center transition-all duration-300 ${isFocused === 'name' ? 'scale-105' : ''}`}>
-                      <FaUser className="absolute left-5 text-slate-500" />
-                      <input
-                        type="text"
-                        placeholder="Name"
-                        className="w-full bg-slate-200 dark:bg-[#242424] border border-slate-300 dark:border-white/10 rounded-xl py-2.5 pl-12 pr-5 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all text-sm"
-                        required
-                        onFocus={() => setIsFocused('name')}
-                        onBlur={() => setIsFocused('')}
-                        value={formData.name}
-                        onChange={(e) => setFormData({...formData, name: e.target.value})}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-4">Digital Address</label>
-                    <div className={`relative flex items-center transition-all duration-300 ${isFocused === 'email' ? 'scale-105' : ''}`}>
-                      <FaAt className="absolute left-5 text-slate-500" />
-                      <input
-                        type="email"
-                        placeholder="Email"
-                        className="w-full bg-slate-200 dark:bg-[#242424] border border-slate-300 dark:border-white/10 rounded-xl py-2.5 pl-12 pr-5 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all text-sm"
-                        required
-                        onFocus={() => setIsFocused('email')}
-                        onBlur={() => setIsFocused('')}
-                        value={formData.email}
-                        onChange={(e) => setFormData({...formData, email: e.target.value})}
-                      />
-                    </div>
-                  </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
+                <div>
+                  <label htmlFor="c-name" className="font-label text-[10px] text-[#6f6455] dark:text-[#a79b89]">
+                    Your name
+                  </label>
+                  <input
+                    id="c-name"
+                    type="text"
+                    required
+                    placeholder="e.g. Priya Sharma"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className={inputCls}
+                  />
                 </div>
-
-                <div className="space-y-2">
-                  <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-4">Requirement Details</label>
-                  <div className={`relative flex items-start transition-all duration-300 ${isFocused === 'message' ? 'scale-105' : ''}`}>
-                    <FaComment className="absolute left-5 top-4 text-slate-500" />
-                    <textarea
-                      rows="4"
-                      placeholder="Your message..."
-                      className="w-full bg-slate-200 dark:bg-[#242424] border border-slate-300 dark:border-white/10 rounded-2xl py-3.5 pl-12 pr-5 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all resize-none text-sm"
-                      required
-                      onFocus={() => setIsFocused('message')}
-                      onBlur={() => setIsFocused('')}
-                      value={formData.message}
-                      onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    ></textarea>
-                  </div>
+                <div>
+                  <label htmlFor="c-email" className="font-label text-[10px] text-[#6f6455] dark:text-[#a79b89]">
+                    Your email
+                  </label>
+                  <input
+                    id="c-email"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className={inputCls}
+                  />
                 </div>
+              </div>
 
-                <motion.button
-                  type="submit"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-black uppercase tracking-widest rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-3 text-[10px]"
-                >
-                  <FaPaperPlane /> Initiate Protocol
-                </motion.button>
-              </form>
-            </div>
+              <div className="mt-7">
+                <label htmlFor="c-msg" className="font-label text-[10px] text-[#6f6455] dark:text-[#a79b89]">
+                  Message
+                </label>
+                <textarea
+                  id="c-msg"
+                  rows="4"
+                  required
+                  placeholder="Hi Abhishek, I saw your LibriTrack project and…"
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className={`${inputCls} resize-none`}
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="mt-9 inline-flex items-center gap-2.5 px-6 py-3 rounded-md bg-[#211a13] dark:bg-[#ede5d6] text-[#f6f1e7] dark:text-[#171310] font-semibold text-[15px] hover:bg-[#bc4420] dark:hover:bg-[#e07b4e] hover:text-white transition-colors"
+              >
+                <FaPaperPlane className="text-xs" /> Send message
+              </button>
+
+              {sent && (
+                <p className="mt-5 font-hand text-xl text-[#bc4420] dark:text-[#e07b4e] -rotate-1 origin-left">
+                  Opening your mail app… if nothing happened, just write to {EMAIL} directly.
+                </p>
+              )}
+            </form>
           </motion.div>
         </div>
       </div>
@@ -191,4 +195,4 @@ const Contact = () => {
   );
 };
 
-export default Contact;
+export default Contact;

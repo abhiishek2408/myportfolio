@@ -1,100 +1,66 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaLightbulb, FaCode, FaRocket, FaShieldAlt } from 'react-icons/fa';
+
+const steps = [
+  {
+    n: '1',
+    title: 'Understand first',
+    text: 'Before touching code: who is this for, and what exactly should happen when they press the button? Most bugs are just unanswered questions from this step.',
+    note: 'whiteboard > code editor, at first',
+  },
+  {
+    n: '2',
+    title: 'Build the ugly version',
+    text: 'Get the whole flow working end to end first — plain, a bit rough. A working skeleton beats three perfect screens that don\'t connect to anything.',
+    note: 'pretty comes after "it works"',
+  },
+  {
+    n: '3',
+    title: 'Test like a user',
+    text: 'Then break it myself before someone else does: empty inputs, slow network, wrong clicks. Fix, write down what broke, and only then polish the looks.',
+    note: 'and yes, I test on my own phone',
+  },
+];
 
 const Workflow = () => {
-  const steps = [
-    {
-      title: "Discovery & Planning",
-      icon: <FaLightbulb />,
-      desc: "Deep diving into requirements, user personas, and core business objectives to define the perfect technical roadmap.",
-      color: "from-blue-600 to-cyan-500"
-    },
-    {
-      title: "Architecture & Design",
-      icon: <FaCode />,
-      desc: "Crafting scalable system architectures and pixel-perfect UIs with a focus on performance, accessibility, and clean code.",
-      color: "from-purple-600 to-pink-500"
-    },
-    {
-      title: "Development & Testing",
-      icon: <FaShieldAlt />,
-      desc: "Agile sprints, continuous integration, and rigorous testing to ensure a bug-free, production-ready digital ecosystem.",
-      color: "from-orange-600 to-red-500"
-    },
-    {
-      title: "Deployment & Growth",
-      icon: <FaRocket />,
-      desc: "Seamless cloud deployment, performance monitoring, and iterative enhancements to drive long-term digital success.",
-      color: "from-emerald-600 to-teal-500"
-    }
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-  };
-
   return (
-    <section className="relative w-full py-24 bg-slate-50 dark:bg-[#1a1a1a] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <motion.div 
-          className="text-center mb-20 space-y-4"
+    <section className="relative w-full py-24">
+      <div className="max-w-6xl mx-auto px-6">
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-12"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-200 dark:bg-white/5 text-slate-500 font-bold text-xs uppercase tracking-[0.3em] mb-4">
-            <FaRocket /> The Engineering Standard
-          </div>
-          <h2 className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white leading-tight">
-            The <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">Blueprint</span> of Success
+          <p className="font-label text-xs text-[#bc4420] dark:text-[#e07b4e] mb-3">03 — Process</p>
+          <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#211a13] dark:text-[#ede5d6]">
+            How I usually work
           </h2>
-          <p className="max-w-2xl mx-auto text-slate-500 font-medium pt-4">
-            My systematic approach to problem-solving and software engineering ensures every project is built for scale and success.
-          </p>
         </motion.div>
 
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
           {steps.map((step, i) => (
-            <motion.div 
-              key={i} 
-              variants={itemVariants}
-              className="group relative h-full p-10 bg-slate-200 dark:bg-[#242424] glass-dark rounded-[3rem]  transition-all duration-500 shadow-none overflow-hidden text-center"
+            <motion.div
+              key={step.n}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.12 }}
+              className="border-t-2 border-[#211a13] dark:border-[#ede5d6] pt-6"
             >
-              <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${step.color} flex items-center justify-center text-white text-2xl mb-8 shadow-xl transition-transform group-hover:scale-110 group-hover:rotate-6`}>
-                {step.icon}
-              </div>
-              <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-purple-500 transition-colors">
+              <span className="font-display italic text-5xl text-[#bc4420] dark:text-[#e07b4e]">{step.n}</span>
+              <h3 className="font-display text-2xl font-semibold text-[#211a13] dark:text-[#ede5d6] mt-4 mb-3">
                 {step.title}
-              </h4>
-              <p className="text-slate-500 dark:text-slate-400 text-sm font-medium leading-relaxed">
-                {step.desc}
+              </h3>
+              <p className="text-[15px] leading-relaxed text-[#6f6455] dark:text-[#a79b89]">{step.text}</p>
+              <p className="font-hand text-xl text-[#bc4420] dark:text-[#e07b4e] mt-4 -rotate-1 origin-left">
+                {step.note}
               </p>
-              
-              {/* Step indicator */}
-              <div className="absolute top-8 right-10 text-4xl font-black text-slate-900/5 dark:text-white/5 group-hover:text-purple-500/10 transition-colors">
-                0{i + 1}
-              </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
-      
-      {/* Background Decor */}
-      <div className="absolute top-1/2 left-0 w-[400px] h-[400px] bg-purple-600/5 blur-[120px] rounded-full"></div>
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-pink-600/5 blur-[120px] rounded-full"></div>
     </section>
   );
 };

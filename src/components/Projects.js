@@ -1,176 +1,176 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { FaGithub, FaExternalLinkAlt, FaCode } from "react-icons/fa";
-import Magnetic from "./Magnetic";
-import newsWeb from "../image/NewsWeb.png";
-import RestroWeb from "../image/RestroWeb.png";
-import Lms from "../image/Library.jpeg";
-import PuzzleApp from "../image/Puzzle.jpg";
+import React from 'react';
+import { motion } from 'framer-motion';
+import { FaGithub, FaArrowRight } from 'react-icons/fa';
+import newsWeb from '../image/NewsWeb.png';
+import RestroWeb from '../image/RestroWeb.png';
+import Lms from '../image/Library.jpeg';
+import PuzzleApp from '../image/Puzzle.jpg';
 
 const projects = [
   {
-    title: "Eco-News Platform",
-    category: "Full Stack Development",
-    tech: ["React", "Node.js", "MongoDB"],
-    description: "A high-performance news platform with real-time updates and seamless user experience.",
+    title: 'Eco-News Platform',
+    category: 'Full-stack web app',
+    tech: ['React', 'Node.js', 'Express', 'MongoDB'],
+    description:
+      'A news platform where readers browse by category and search headlines without the page reloading every two seconds. Built the API and the interface, end to end.',
+    hardestPart:
+      'Making category filters, search and pagination agree with each other — the state juggling took longer than the actual pages.',
     image: newsWeb,
-    github: "https://github.com/abhiishek2408/online-news-platform",
-    live: "#",
-    color: "from-blue-600 to-cyan-500"
+    github: 'https://github.com/abhiishek2408/online-news-platform',
+    repo: 'github.com/abhiishek2408/online-news-platform',
   },
   {
-    title: "DineSmart System",
-    category: "Enterprise Solution",
-    tech: ["React", "PHP", "MySQL"],
-    description: "An integrated restaurant management system featuring smart ordering and admin dashboards.",
+    title: 'DineSmart',
+    category: 'Restaurant management',
+    tech: ['React', 'PHP', 'MySQL'],
+    description:
+      'Billing and order management for a small restaurant setup — tables, orders, bills, and an admin dashboard to see the day at a glance instead of in a register book.',
+    hardestPart:
+      'Getting the billing maths to match everywhere: cart, printed bill and dashboard had to show the same numbers, always.',
     image: RestroWeb,
-    github: "https://github.com/abhiishek2408/Restaurant-Management-System-MERN-Stack",
-    live: "#",
-    color: "from-purple-600 to-pink-500"
+    github: 'https://github.com/abhiishek2408/Restaurant-Management-System-MERN-Stack',
+    repo: 'github.com/abhiishek2408/Restaurant-Management-System-MERN-Stack',
   },
   {
-    title: "Eduzzle Learning",
-    category: "Mobile Application",
-    tech: ["React Native", "Express"],
-    description: "Interactive educational puzzles designed to enhance critical thinking skills in young learners.",
+    title: 'Eduzzle',
+    category: 'Mobile app · React Native',
+    tech: ['React Native', 'Express', 'Node.js'],
+    description:
+      'A puzzle app for school kids — short, friendly games meant to make you stop and actually think instead of just tapping fast.',
+    hardestPart:
+      'Designing puzzles a kid can finish but still feels clever about. React Native gestures fought back more than once.',
     image: PuzzleApp,
-    github: "https://github.com/abhiishek2408/EduzzleApp-React-Native",
-    live: "#",
-    color: "from-orange-600 to-red-500"
+    github: 'https://github.com/abhiishek2408/EduzzleApp-React-Native',
+    repo: 'github.com/abhiishek2408/EduzzleApp-React-Native',
   },
   {
-    title: "LibriTrack",
-    category: "Management System",
-    tech: ["Laravel", "Blade", "MySQL"],
-    description: "A robust library management system with specialized roles and activity tracking.",
+    title: 'LibriTrack',
+    category: 'Library management',
+    tech: ['Laravel', 'Blade', 'MySQL'],
+    description:
+      'A library system with separate roles for librarian and students — issuing, returning, and knowing exactly who has which book right now.',
+    hardestPart:
+      'Issue/return tracking with due dates. "Who has this book, and since when?" had to be answerable in one click.',
     image: Lms,
-    github: "https://github.com/abhiishek2408/Library-management-system",
-    live: "#",
-    color: "from-emerald-600 to-teal-500"
+    github: 'https://github.com/abhiishek2408/Library-management-system',
+    repo: 'github.com/abhiishek2408/Library-management-system',
   },
 ];
 
 const Projects = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, scale: 0.95 },
-    visible: { opacity: 1, scale: 1, transition: { duration: 0.6 } },
-  };
-
   return (
-    <section id="projects" className="relative w-full py-10 bg-slate-50 dark:bg-[#1a1a1a] transition-colors duration-500">
-      {/* Background Decor */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(124,58,237,0.05)_0,transparent_70%)]"></div>
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <motion.div 
-          className="text-center mb-12 space-y-4"
+    <section className="relative w-full py-24">
+      <div className="max-w-6xl mx-auto px-6">
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-wrap items-end justify-between gap-4 mb-6"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-200 dark:bg-white/5 text-slate-500 font-bold text-xs uppercase tracking-[0.3em] mb-4">
-            <FaCode /> Featured Labs
+          <div>
+            <p className="font-label text-xs text-[#bc4420] dark:text-[#e07b4e] mb-3">02 — Work</p>
+            <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#211a13] dark:text-[#ede5d6]">
+              Things I&apos;ve built
+            </h2>
           </div>
-          <h2 className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white leading-tight">
-            Digital <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">Creations</span>
-          </h2>
-          <p className="max-w-2xl mx-auto text-slate-500 font-medium">
-            Explore a collection of engineered solutions focused on performance, scalability, and user-centric design.
-          </p>
+          <span className="font-hand text-2xl text-[#6f6455] dark:text-[#a79b89] -rotate-2">(full code on GitHub — bugs documented too)</span>
         </motion.div>
 
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
+        <div>
           {projects.map((project, i) => (
-            <motion.div 
-              key={i} 
-              variants={cardVariants}
-              whileHover={{ y: -15 }}
-              onMouseMove={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                e.currentTarget.style.setProperty("--mouse-x", `${x}px`);
-                e.currentTarget.style.setProperty("--mouse-y", `${y}px`);
-              }}
-              className="group relative h-[520px] bg-slate-200 dark:bg-[#242424] rounded-[3.5rem] overflow-hidden transition-all duration-700 shadow-2xl"
+            <motion.article
+              key={project.title}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.55, ease: 'easeOut' }}
+              className={`grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center py-12 border-t border-dashed border-[#cbbb9d] dark:border-[#3b332a] ${
+                i === projects.length - 1 ? 'border-b' : ''
+              }`}
             >
-              {/* Image Background with zoom and luminosity */}
-              <div className="absolute inset-0 transition-all duration-700 overflow-hidden">
-                <img 
-                  src={project.image} 
-                  alt={project.title} 
-                  className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-110 transition-all duration-1000"
-                />
-              </div>
-
-              {/* Spotlight Effect */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none bg-[radial-gradient(circle_at_var(--mouse-x,50%)_var(--mouse-y,50%),rgba(124,58,237,0.15)_0%,transparent_50%)]"></div>
-              
-
-              {/* Project Status Tag */}
-              <div className="absolute top-10 left-10 py-2.5 px-5 rounded-full bg-slate-200/80 dark:bg-[#242424]/80 backdrop-blur-md border-none text-slate-900 dark:text-white font-black uppercase tracking-widest text-[9px] z-10 flex items-center gap-2 shadow-xl">
-                <span className={`inline-block w-1.5 h-1.5 rounded-full bg-gradient-to-r ${project.color} mr-2 animate-pulse`}></span>
-                {project.category}
-              </div>
-
-              {/* Content Overlay */}
-              <div className="absolute inset-0 p-10 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/40 to-transparent translate-y-[82%] group-hover:translate-y-0 transition-all duration-700 ease-out">
-                <div className="space-y-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  <h3 className="text-4xl font-black text-slate-900 dark:text-white leading-none">{project.title}</h3>
-                  <p className="text-slate-600 dark:text-slate-400 text-base font-medium line-clamp-2 max-w-md">
-                    {project.description}
-                  </p>
-                  
-                  <div className="flex flex-wrap gap-2.5 pt-2">
-                    {project.tech.map((t, ti) => (
-                      <span key={ti} className="text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-xl bg-white/5 text-slate-300 border-none transition-colors">
-                        {t}
-                      </span>
-                    ))}
+              {/* screenshot in a plain browser frame */}
+              <div className={i % 2 === 1 ? 'lg:order-2' : ''}>
+                <div className="rounded-lg overflow-hidden border border-[#ddd2bd] dark:border-[#3b332a] bg-[#fffdf8] dark:bg-[#211b16] shadow-[0_12px_32px_rgba(33,26,19,0.08)] group">
+                  <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#e7ddc9] dark:border-[#3b332a]">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#d8cbb0] dark:bg-[#4a4238]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#d8cbb0] dark:bg-[#4a4238]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#d8cbb0] dark:bg-[#4a4238]" />
+                    <span className="ml-2 text-[11px] font-mono text-[#6f6455] dark:text-[#a79b89] truncate">{project.repo}</span>
                   </div>
-
-                  <div className="flex items-center gap-8 pt-6">
-                    <Magnetic>
-                      <a 
-                        href={project.github} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-white no-underline font-black text-[10px] uppercase tracking-[0.2em] hover:text-purple-400 transition-colors"
-                      >
-                        <FaGithub className="text-lg" /> Source Code
-                      </a>
-                    </Magnetic>
-                    <Magnetic>
-                      <a 
-                        href={project.live} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-white no-underline font-black text-[10px] uppercase tracking-[0.2em] hover:text-pink-400 transition-colors"
-                      >
-                        <FaExternalLinkAlt className="text-sm" /> Live Demo
-                      </a>
-                    </Magnetic>
+                  <div className="overflow-hidden">
+                    <img
+                      src={project.image}
+                      alt={`${project.title} screenshot`}
+                      className="w-full h-64 sm:h-72 object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                    />
                   </div>
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </motion.div>
 
+              {/* write-up */}
+              <div className={i % 2 === 1 ? 'lg:order-1' : ''}>
+                <p className="font-label text-[11px] text-[#bc4420] dark:text-[#e07b4e] mb-3">
+                  {String(i + 1).padStart(2, '0')} · {project.category}
+                </p>
+                <h3 className="font-display text-3xl sm:text-4xl font-semibold text-[#211a13] dark:text-[#ede5d6]">
+                  {project.title}
+                </h3>
+                <p className="mt-4 text-[16px] leading-relaxed text-[#6f6455] dark:text-[#a79b89]">
+                  {project.description}
+                </p>
+                <div className="mt-5 pl-4 border-l-2 border-[#bc4420] dark:border-[#e07b4e]">
+                  <p className="font-label text-[10px] text-[#6f6455] dark:text-[#a79b89] mb-1.5">Hardest part</p>
+                  <p className="text-[15px] italic leading-relaxed text-[#4a4238] dark:text-[#cbc1ae]">
+                    {project.hardestPart}
+                  </p>
+                </div>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {project.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="px-2.5 py-1 rounded bg-[#efe7d5] dark:bg-[#2b241c] text-[12px] font-medium text-[#6f6455] dark:text-[#a79b89]"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 mt-7 font-semibold text-[15px] text-[#211a13] dark:text-[#ede5d6] no-underline group/link"
+                >
+                  <FaGithub className="text-lg group-hover/link:text-[#bc4420] transition-colors" />
+                  <span className="border-b-2 border-[#bc4420] dark:border-[#e07b4e] pb-0.5">View the code</span>
+                  <FaArrowRight className="text-[10px] group-hover/link:translate-x-1 group-hover/link:text-[#bc4420] transition-all" />
+                </a>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mt-10 text-center text-[15px] text-[#6f6455] dark:text-[#a79b89]"
+        >
+          More experiments and half-finished ideas live on{' '}
+          <a
+            href="https://github.com/abhiishek2408"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#bc4420] dark:text-[#e07b4e] no-underline hover:underline underline-offset-4"
+          >
+            my GitHub
+          </a>
+          .
+        </motion.p>
       </div>
     </section>
   );
 };
 
-export default Projects;
+export default Projects;

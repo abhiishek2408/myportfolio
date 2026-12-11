@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaSun, FaMoon, FaBars, FaTimes } from 'react-icons/fa';
+import { FaSun, FaMoon, FaBars, FaTimes, FaArrowDown } from 'react-icons/fa';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -9,22 +9,15 @@ const Navbar = () => {
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
-    const prefersDark = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     const shouldUseDark = savedTheme ? savedTheme === 'dark' : prefersDark;
     setIsDarkMode(shouldUseDark);
     document.documentElement.classList.toggle('dark', shouldUseDark);
   }, []);
 
-  const [scrollProgress, setScrollProgress] = useState(0);
-
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = (window.scrollY / totalHeight) * 100;
-      setScrollProgress(progress);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -37,107 +30,100 @@ const Navbar = () => {
     });
   };
 
-  const menuItems = ['Home', 'About', 'Projects', 'Contact', 'Blog'];
+  const menuItems = [
+    { label: 'About', href: '#about' },
+    { label: 'Work', href: '#projects' },
+    { label: 'Notes', href: '#blog' },
+    { label: 'Contact', href: '#contact' },
+  ];
 
   return (
-    <motion.nav
-      className={`fixed top-0 left-0 z-[100] w-full transition-all duration-500 ${
-        isScrolled 
-          ? 'py-3 bg-white/70 dark:bg-slate-950/50 backdrop-blur-2xl shadow-2xl' 
-          : 'py-6 bg-transparent'
+    <header
+      className={`fixed top-0 left-0 z-[100] w-full transition-all duration-300 ${
+        isScrolled
+          ? 'bg-[#f6f1e7]/90 dark:bg-[#171310]/90 backdrop-blur-md border-b border-[#ddd2bd] dark:border-[#3b332a]'
+          : ''
       }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
     >
-      {/* Scroll Progress Bar */}
-      <div className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 z-[101] transition-all duration-75" style={{ width: `${scrollProgress}%` }}></div>
+      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="#home" className="no-underline flex items-baseline gap-1.5 group">
+          <span className="font-display text-2xl font-semibold text-[#211a13] dark:text-[#ede5d6]">
+            Abhishek<span className="text-[#bc4420] dark:text-[#e07b4e]">.</span>
+          </span>
+          <span className="hidden sm:inline font-hand text-lg text-[#6f6455] dark:text-[#a79b89] group-hover:text-[#bc4420] transition-colors -rotate-2 inline-block">
+            (yep, that's me)
+          </span>
+        </a>
 
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        {/* Logo */}
-        <motion.a 
-          href="#home"
-          className="text-xl font-black tracking-tighter no-underline flex items-center gap-2 group"
-          whileHover={{ scale: 1.05 }}
-        >
-          <div className="w-7 h-7 bg-gradient-to-tr from-purple-600 to-pink-600 rounded-lg flex items-center justify-center text-white text-[10px] rotate-12 group-hover:rotate-0 transition-transform">
-            A
-          </div>
-          <span className="text-slate-900 dark:text-white group-hover:text-purple-500 transition-colors">Abhishek</span>
-        </motion.a>
-
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-6">
-          <ul className="flex items-center gap-6 m-0 p-0 list-none font-medium text-sm">
-            {menuItems.map((item) => (
-              <li key={item}>
-                <a
-                  href={`#${item.toLowerCase()}`}
-                  className="relative text-slate-600 dark:text-white no-underline hover:text-purple-600 dark:hover:text-pink-500 transition-colors py-2 group"
-                >
-                  {item}
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-pink-600 group-hover:w-full transition-all duration-300"></span>
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <div className="h-5 w-[1px] bg-slate-200 dark:bg-white/10 mx-2"></div>
-
+        <nav className="hidden md:flex items-center gap-8">
+          {menuItems.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className="text-[15px] font-medium text-[#211a13] dark:text-[#ede5d6] no-underline hover:text-[#bc4420] dark:hover:text-[#e07b4e] transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
           <button
             onClick={toggleTheme}
-            className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-white/5 hover:bg-purple-600 hover:text-white dark:hover:bg-purple-600 transition-all duration-300 text-slate-600 dark:text-white"
             aria-label="Toggle theme"
+            className="w-9 h-9 flex items-center justify-center rounded-full border border-[#211a13]/25 dark:border-[#ede5d6]/25 text-[#211a13] dark:text-[#ede5d6] hover:bg-[#211a13] hover:text-[#f6f1e7] dark:hover:bg-[#ede5d6] dark:hover:text-[#171310] transition-all"
           >
-            {isDarkMode ? <FaSun className="text-sm" /> : <FaMoon className="text-sm" />}
+            {isDarkMode ? <FaSun className="text-xs" /> : <FaMoon className="text-xs" />}
           </button>
-        </div>
+          <a
+            href="https://drive.google.com/file/d/1Pw205EJbTDjPZVVUpcuQQfN-IQ3hNngF/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-md bg-[#211a13] dark:bg-[#ede5d6] text-[#f6f1e7] dark:text-[#171310] no-underline hover:bg-[#bc4420] dark:hover:bg-[#e07b4e] transition-colors"
+          >
+            <FaArrowDown className="text-[10px]" /> Résumé
+          </a>
+        </nav>
 
-        {/* Mobile Menu Toggle */}
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex md:hidden items-center gap-3">
           <button
             onClick={toggleTheme}
-            className="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white"
+            aria-label="Toggle theme"
+            className="w-9 h-9 flex items-center justify-center rounded-full border border-[#211a13]/25 dark:border-[#ede5d6]/25 text-[#211a13] dark:text-[#ede5d6]"
           >
-            {isDarkMode ? <FaSun className="text-sm" /> : <FaMoon className="text-sm" />}
+            {isDarkMode ? <FaSun className="text-xs" /> : <FaMoon className="text-xs" />}
           </button>
-          
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900"
+            aria-label="Toggle menu"
+            className="w-9 h-9 flex items-center justify-center rounded-full bg-[#211a13] dark:bg-[#ede5d6] text-[#f6f1e7] dark:text-[#171310]"
           >
             {isMenuOpen ? <FaTimes className="text-xs" /> : <FaBars className="text-xs" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.div
+          <motion.nav
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass-dark dark:bg-slate-950 overflow-hidden border-b border-white/10"
+            className="md:hidden overflow-hidden bg-[#fffdf8] dark:bg-[#211b16] border-b border-[#ddd2bd] dark:border-[#3b332a]"
           >
-            <div className="px-6 py-6 flex flex-col gap-4">
-              {menuItems.map((item, i) => (
-                <motion.a
-                  key={item}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                  href={`#${item.toLowerCase()}`}
+            <div className="px-6 py-4 flex flex-col">
+              {menuItems.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className="text-lg font-bold text-slate-800 dark:text-white no-underline hover:text-purple-600"
+                  className="py-3 font-display text-xl text-[#211a13] dark:text-[#ede5d6] no-underline border-b border-dashed border-[#ddd2bd] dark:border-[#3b332a] last:border-0"
                 >
-                  {item}
-                </motion.a>
+                  {item.label}
+                </a>
               ))}
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </header>
   );
 };
 

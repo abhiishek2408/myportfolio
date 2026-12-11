@@ -1,22 +1,41 @@
 import '../index.css';
-import 'bootstrap/dist/css/bootstrap.min.css';
+import { Inter, Fraunces, Caveat, JetBrains_Mono } from 'next/font/google';
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  variable: '--font-display',
+  display: 'swap',
+  style: ['normal', 'italic'],
+});
+
+const caveat = Caveat({
+  subsets: ['latin'],
+  variable: '--font-hand',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+});
 
 export const metadata = {
-  title: 'My Portfolio',
-  description: 'Portfolio website',
+  title: 'Abhishek Yadav — Full Stack Developer',
+  description: 'Portfolio of Abhishek Yadav, a final-year B.Tech student at LPU who builds full-stack web apps with React, Node.js and Laravel.',
 }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <head>
-        <script src="https://cdn.tailwindcss.com"></script>
-        <script dangerouslySetInnerHTML={{__html: `tailwind.config = { darkMode: 'class' }`}} />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossOrigin="anonymous" referrerPolicy="no-referrer" />
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1179642314384206" crossOrigin="anonymous"></script>
-      </head>
+    <html lang="en" className={`${inter.variable} ${fraunces.variable} ${caveat.variable} ${jetbrainsMono.variable}`}>
       <body>
-        <div id="root">{children}</div>
+        {children}
       </body>
     </html>
   )
