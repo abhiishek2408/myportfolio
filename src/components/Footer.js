@@ -9,7 +9,6 @@ const Footer = () => {
       <div className="max-w-6xl mx-auto px-6 py-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-10">
           <div>
-            <p className="font-label text-[11px] text-[#e07b4e] mb-4">— fin.</p>
             <p className="font-display text-4xl sm:text-5xl font-semibold leading-tight">
               Let&apos;s build something
               <br />

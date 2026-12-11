@@ -33,7 +33,6 @@ const Workflow = () => {
           transition={{ duration: 0.5 }}
           className="mb-12"
         >
-          <p className="font-label text-xs text-[#bc4420] dark:text-[#e07b4e] mb-3">03 — Process</p>
           <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#211a13] dark:text-[#ede5d6]">
             How I usually work
           </h2>

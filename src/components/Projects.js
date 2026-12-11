@@ -69,7 +69,6 @@ const Projects = () => {
           className="flex flex-wrap items-end justify-between gap-4 mb-6"
         >
           <div>
-            <p className="font-label text-xs text-[#bc4420] dark:text-[#e07b4e] mb-3">02 — Work</p>
             <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#211a13] dark:text-[#ede5d6]">
               Things I&apos;ve built
             </h2>
@@ -110,11 +109,9 @@ const Projects = () => {
 
               {/* write-up */}
               <div className={i % 2 === 1 ? 'lg:order-1' : ''}>
-                <p className="font-label text-[11px] text-[#bc4420] dark:text-[#e07b4e] mb-3">
-                  {String(i + 1).padStart(2, '0')} · {project.category}
-                </p>
                 <h3 className="font-display text-3xl sm:text-4xl font-semibold text-[#211a13] dark:text-[#ede5d6]">
                   {project.title}
+                  <span className="font-sans text-base font-normal text-[#6f6455] dark:text-[#a79b89]"> — {project.category}</span>
                 </h3>
                 <p className="mt-4 text-[16px] leading-relaxed text-[#6f6455] dark:text-[#a79b89]">
                   {project.description}

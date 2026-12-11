@@ -75,7 +75,6 @@ const About = () => {
           className="flex flex-wrap items-end justify-between gap-4 mb-12"
         >
           <div>
-            <p className="font-label text-xs text-[#bc4420] dark:text-[#e07b4e] mb-3">01 — About</p>
             <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#211a13] dark:text-[#ede5d6]">
               A little about me
             </h2>

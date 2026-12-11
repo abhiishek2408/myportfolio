@@ -45,7 +45,6 @@ const Blog = () => {
           className="flex flex-wrap items-end justify-between gap-4 mb-10"
         >
           <div>
-            <p className="font-label text-xs text-[#bc4420] dark:text-[#e07b4e] mb-3">04 — Notes</p>
             <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#211a13] dark:text-[#ede5d6]">
               Notes to self
             </h2>
