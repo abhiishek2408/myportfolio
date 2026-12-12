@@ -20,7 +20,7 @@ const fadeUp = {
 
 const Home = () => {
   return (
-    <section className="relative w-full min-h-screen flex items-center overflow-hidden pt-24 pb-16">
+    <section className="relative w-full min-h-screen flex items-center overflow-hidden pt-20 pb-8">
       {/* faint dotted notebook grid */}
       <div className="absolute inset-0 dot-grid opacity-60 pointer-events-none" />
       <div className="absolute -right-10 top-24 font-display italic text-[220px] leading-none text-[#211a13]/[0.04] dark:text-[#ede5d6]/[0.04] select-none pointer-events-none hidden lg:block">
@@ -35,7 +35,7 @@ const Home = () => {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="inline-flex items-center gap-2.5 text-sm text-[#6f6455] dark:text-[#a79b89] border border-dashed border-[#bc4420]/50 dark:border-[#e07b4e]/50 rounded-full px-4 py-1.5 mb-7"
+            className="inline-flex items-center gap-2.5 text-sm text-[#6f6455] dark:text-[#a79b89] border border-dashed border-[#bc4420]/50 dark:border-[#e07b4e]/50 rounded-full px-4 py-1.5 mb-5"
           >
             <span className="w-2 h-2 rounded-full bg-green-600 animate-pulse" />
             Open to internships &amp; project work
@@ -46,13 +46,13 @@ const Home = () => {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="font-display font-semibold text-5xl sm:text-6xl lg:text-7xl leading-[1.05] text-[#211a13] dark:text-[#ede5d6]"
+            className="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-[#211a13] dark:text-[#ede5d6]"
           >
             Hi, I&apos;m Abhishek.
             <br />
-            I build websites that
+            I build full-stack
             <br />
-            <span className="scribble italic">actually get used.</span>
+            <span className="scribble italic">web apps.</span>
           </motion.h1>
 
           <motion.p
@@ -60,11 +60,10 @@ const Home = () => {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-7 text-lg leading-relaxed text-[#6f6455] dark:text-[#a79b89] max-w-xl"
+            className="mt-5 text-lg leading-relaxed text-[#6f6455] dark:text-[#a79b89] max-w-xl"
           >
-            Final-year B.Tech (CSE) student at Lovely Professional University. Most days
-            I&apos;m turning a rough idea into something you can click — React on the front,
-            Node or Laravel on the back, and a database that behaves.
+            I&apos;m a 2026 B.Tech CSE graduate from LPU and a React Native app developer. I build
+            full-stack web apps with React, Node.js and Laravel, alongside mobile apps with React Native.
           </motion.p>
 
           <motion.p
@@ -72,9 +71,9 @@ const Home = () => {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-4 font-hand text-2xl text-[#bc4420] dark:text-[#e07b4e] -rotate-1 origin-left"
+            className="mt-3 font-hand text-2xl text-[#bc4420] dark:text-[#e07b4e] -rotate-1 origin-left"
           >
-            when not coding: cricket, puzzles &amp; fixing things at 11&nbsp;pm
+            Outside of coding, I enjoy cricket and puzzles.
           </motion.p>
 
           <motion.div
@@ -82,7 +81,7 @@ const Home = () => {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-9 flex flex-wrap items-center gap-4"
+            className="mt-6 flex flex-wrap items-center gap-4"
           >
             <a
               href="#projects"
@@ -118,11 +117,11 @@ const Home = () => {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-12 pt-6 border-t border-dashed border-[#cbbb9d] dark:border-[#3b332a] flex flex-wrap gap-x-8 gap-y-2 text-sm text-[#6f6455] dark:text-[#a79b89]"
+            className="mt-8 pt-4 border-t border-dashed border-[#cbbb9d] dark:border-[#3b332a] flex flex-wrap gap-x-8 gap-y-2 text-sm text-[#6f6455] dark:text-[#a79b89]"
           >
             <span><span className="font-display font-semibold text-[#211a13] dark:text-[#ede5d6]">B.Tech CSE ’26</span> · LPU, Punjab</span>
             <span><span className="font-display font-semibold text-[#211a13] dark:text-[#ede5d6]">From</span> Ghazipur, UP</span>
-            <span><span className="font-display font-semibold text-[#211a13] dark:text-[#ede5d6]">Mostly</span> React · Node · Laravel</span>
+            <span><span className="font-display font-semibold text-[#211a13] dark:text-[#ede5d6]">Build with</span> React · React Native · Node · Laravel</span>
           </motion.div>
         </div>
 
@@ -146,18 +145,18 @@ const Home = () => {
             <div className="tape absolute -top-3 left-8 w-24 h-6 -rotate-6 z-10" />
             <div className="tape absolute -top-3 right-8 w-24 h-6 rotate-3 z-10" />
             <img
-              src={mypic}
+              src={mypic.src}
               alt="Abhishek Yadav"
               className="w-full h-[380px] object-cover object-top"
             />
             <p className="font-hand text-center text-2xl text-[#6f6455] dark:text-[#a79b89] mt-3">
-              college fest day — one good photo out of forty-seven
+              At a college fest.
             </p>
           </div>
 
           {/* sticky note */}
           <div className="absolute -bottom-6 -left-4 sm:-left-10 bg-amber-200 text-stone-800 px-4 py-3 w-40 -rotate-6 shadow-md z-20">
-            <p className="font-hand text-xl leading-tight">note to self: take a newer photo this year</p>
+            <p className="font-hand text-lg leading-tight">B.Tech CSE graduate · LPU &apos;26</p>
           </div>
         </motion.div>
       </div>

@@ -5,26 +5,26 @@ const steps = [
   {
     n: '1',
     title: 'Understand first',
-    text: 'Before touching code: who is this for, and what exactly should happen when they press the button? Most bugs are just unanswered questions from this step.',
-    note: 'whiteboard > code editor, at first',
+    text: 'I start by figuring out who will use a feature and what should happen when they use it. Writing down the flow helps me spot gaps before I start coding.',
+    note: 'Understand the flow first',
   },
   {
     n: '2',
-    title: 'Build the ugly version',
-    text: 'Get the whole flow working end to end first — plain, a bit rough. A working skeleton beats three perfect screens that don\'t connect to anything.',
-    note: 'pretty comes after "it works"',
+    title: 'Get the main flow working',
+    text: 'I build a simple version that works from start to finish, then improve the interface and fill in the details.',
+    note: 'Then polish the details',
   },
   {
     n: '3',
     title: 'Test like a user',
-    text: 'Then break it myself before someone else does: empty inputs, slow network, wrong clicks. Fix, write down what broke, and only then polish the looks.',
-    note: 'and yes, I test on my own phone',
+    text: 'I check how it handles empty inputs, slow responses and common mistakes. Then I fix what I find and test the flow again.',
+    note: 'Check the edge cases',
   },
 ];
 
 const Workflow = () => {
   return (
-    <section className="relative w-full py-16">
+    <section className="relative w-full pt-8 pb-16">
       <div className="max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -46,7 +46,7 @@ const Workflow = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.12 }}
-              className="border-t-2 border-[#211a13] dark:border-[#ede5d6] pt-6"
+              className="rounded-xl border border-[#cbbb9d] dark:border-[#514537] bg-white/70 dark:bg-[#211b16]/60 p-6 shadow-[0_8px_24px_rgba(33,26,19,0.06)] hover:border-[#bc4420]/70 dark:hover:border-[#e07b4e]/70 transition-colors"
             >
               <span className="font-display italic text-5xl text-[#bc4420] dark:text-[#e07b4e]">{step.n}</span>
               <h3 className="font-display text-2xl font-semibold text-[#211a13] dark:text-[#ede5d6] mt-4 mb-3">

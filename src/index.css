@@ -9,6 +9,7 @@
   --muted: #6f6455;
   --accent: #bc4420;
   --line: #ddd2bd;
+  --vibgyor-gradient: linear-gradient(90deg, #ff453a, #ff9f0a, #ffd60a, #30d158, #00c7be, #0a84ff, #bf5af2);
 }
 
 .dark {
@@ -85,6 +86,53 @@
       var(--line) 32px
     );
   }
+
+  .toolbox-marquee {
+    overflow: hidden;
+    padding: 0.25rem 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  .toolbox-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: toolbox-marquee 28s linear infinite;
+    will-change: transform;
+  }
+
+  .toolbox-marquee-track--reverse {
+    animation-name: toolbox-marquee-reverse;
+  }
+
+  .toolbox-marquee:hover .toolbox-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .toolbox-marquee-set {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+@keyframes toolbox-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes toolbox-marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
 /* slim, ink-coloured scrollbar instead of a gradient one */
@@ -101,4 +149,62 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--ink);
+}
+
+html.vibgyor h1,
+html.vibgyor h2,
+html.vibgyor h3,
+html.vibgyor h4,
+html.vibgyor [class~="text-[#bc4420]"]:not(svg):not(:has(svg)),
+html.vibgyor [class~="dark:text-[#e07b4e]"]:not(svg):not(:has(svg)) {
+  background-image: var(--vibgyor-gradient);
+  background-size: 200% 100%;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: vibgyor-flow 8s linear infinite;
+}
+
+html.vibgyor .rounded-lg,
+html.vibgyor .rounded-xl,
+html.vibgyor .vibgyor-control[aria-pressed="true"] {
+  border-color: transparent;
+  background-image:
+    linear-gradient(var(--paper-card), var(--paper-card)),
+    var(--vibgyor-gradient);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+html.vibgyor [class*="border"]:not(.rounded-lg):not(.rounded-xl):not(.rounded-md):not(.rounded-full) {
+  border-image: var(--vibgyor-gradient) 1;
+}
+
+html.vibgyor .vibgyor-control[aria-pressed="true"] {
+  box-shadow: 0 0 14px rgb(191 90 242 / 25%);
+}
+
+@keyframes vibgyor-flow {
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-sprite {
+    display: none;
+  }
+
+  html.vibgyor h1,
+  html.vibgyor h2,
+  html.vibgyor h3,
+  html.vibgyor h4,
+  html.vibgyor [class~="text-[#bc4420]"]:not(svg):not(:has(svg)),
+  html.vibgyor [class~="dark:text-[#e07b4e]"]:not(svg):not(:has(svg)) {
+    animation: none;
+  }
+
+  .toolbox-marquee-track {
+    animation: none;
+  }
 }

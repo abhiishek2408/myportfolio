@@ -1,18 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaSun, FaMoon, FaBars, FaTimes, FaArrowDown } from 'react-icons/fa';
+import { FaRainbow, FaBars, FaTimes, FaArrowDown } from 'react-icons/fa';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isVibgyor, setIsVibgyor] = useState(false);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const shouldUseDark = savedTheme ? savedTheme === 'dark' : prefersDark;
-    setIsDarkMode(shouldUseDark);
-    document.documentElement.classList.toggle('dark', shouldUseDark);
+    const enabled = localStorage.getItem('vibgyor') === 'true';
+    setIsVibgyor(enabled);
+    document.documentElement.classList.add('dark');
+    document.documentElement.classList.toggle('vibgyor', enabled);
   }, []);
 
   useEffect(() => {
@@ -21,11 +20,11 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleTheme = () => {
-    setIsDarkMode((prev) => {
+  const toggleVibgyor = () => {
+    setIsVibgyor((prev) => {
       const next = !prev;
-      document.documentElement.classList.toggle('dark', next);
-      localStorage.setItem('theme', next ? 'dark' : 'light');
+      document.documentElement.classList.toggle('vibgyor', next);
+      localStorage.setItem('vibgyor', String(next));
       return next;
     });
   };
@@ -66,11 +65,13 @@ const Navbar = () => {
             </a>
           ))}
           <button
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="w-9 h-9 flex items-center justify-center rounded-full border border-[#211a13]/25 dark:border-[#ede5d6]/25 text-[#211a13] dark:text-[#ede5d6] hover:bg-[#211a13] hover:text-[#f6f1e7] dark:hover:bg-[#ede5d6] dark:hover:text-[#171310] transition-all"
+            onClick={toggleVibgyor}
+            aria-label={isVibgyor ? 'Turn off VIBGYOR effect' : 'Turn on VIBGYOR effect'}
+            aria-pressed={isVibgyor}
+            title={isVibgyor ? 'VIBGYOR effect on' : 'Enable VIBGYOR effect'}
+            className="vibgyor-control w-9 h-9 flex items-center justify-center rounded-full border border-[#ede5d6]/25 text-[#ede5d6] hover:bg-[#ede5d6] hover:text-[#171310] transition-all"
           >
-            {isDarkMode ? <FaSun className="text-xs" /> : <FaMoon className="text-xs" />}
+            <FaRainbow className="text-sm" />
           </button>
           <a
             href="https://drive.google.com/file/d/1Pw205EJbTDjPZVVUpcuQQfN-IQ3hNngF/view?usp=sharing"
@@ -84,11 +85,13 @@ const Navbar = () => {
 
         <div className="flex md:hidden items-center gap-3">
           <button
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="w-9 h-9 flex items-center justify-center rounded-full border border-[#211a13]/25 dark:border-[#ede5d6]/25 text-[#211a13] dark:text-[#ede5d6]"
+            onClick={toggleVibgyor}
+            aria-label={isVibgyor ? 'Turn off VIBGYOR effect' : 'Turn on VIBGYOR effect'}
+            aria-pressed={isVibgyor}
+            title={isVibgyor ? 'VIBGYOR effect on' : 'Enable VIBGYOR effect'}
+            className="vibgyor-control w-9 h-9 flex items-center justify-center rounded-full border border-[#ede5d6]/25 text-[#ede5d6]"
           >
-            {isDarkMode ? <FaSun className="text-xs" /> : <FaMoon className="text-xs" />}
+            <FaRainbow className="text-sm" />
           </button>
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}

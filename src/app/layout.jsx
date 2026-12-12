@@ -27,13 +27,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: 'Abhishek Yadav — Full Stack Developer',
-  description: 'Portfolio of Abhishek Yadav, a final-year B.Tech student at LPU who builds full-stack web apps with React, Node.js and Laravel.',
+  title: 'Abhishek Yadav — Full Stack & React Native App Developer',
+  description: 'Portfolio of Abhishek Yadav, a 2026 B.Tech CSE graduate from LPU who builds full-stack web apps and mobile apps with React Native.',
 }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${fraunces.variable} ${caveat.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${fraunces.variable} ${caveat.variable} ${jetbrainsMono.variable} dark`}>
       <body>
         {children}
       </body>

@@ -8,7 +8,7 @@ const defaultExperiences = [
     company: 'Edu-versity',
     duration: 'Feb 2026 — Apr 2026',
     description:
-      'Worked on production-style full-stack apps end to end — pages, APIs and the database. Mostly learned how professional teams review code (and how much of the job is reading error messages properly).',
+      'Worked across pages, APIs and databases on full-stack projects. I also got practice reading existing code, debugging issues and incorporating feedback from code reviews.',
     link: 'https://drive.google.com/file/d/1eTviaknjwV3XdiU5vJ6M4h5nzi5v9rKy/view?usp=sharing',
   },
   {
@@ -16,7 +16,7 @@ const defaultExperiences = [
     company: 'GeeksforGeeks',
     duration: '3 months · 2024',
     description:
-      'Trees, graphs and dynamic programming — the unglamorous stuff that quietly makes everything else faster. Finished the course and kept a notebook of patterns I actually reuse.',
+      'Completed a three-month course covering trees, graphs and dynamic programming. I keep notes on the patterns I use while solving problems.',
     link: 'https://drive.google.com/file/d/15_I81DvEqp-VEo-oxMtaQUIHPfNlHNVk/view?usp=sharing',
   },
   {
@@ -24,7 +24,7 @@ const defaultExperiences = [
     company: 'GitHub community',
     duration: '2024 — present',
     description:
-      'Small fixes and UI improvements on JavaScript projects. Nothing glamorous, but it taught me to read other people\'s code before touching anything.',
+      'Contributed small fixes and UI improvements to JavaScript projects. Reading the existing code before making a change has been an important part of that work.',
     link: 'https://github.com/abhiishek2408',
   },
 ];
@@ -37,11 +37,11 @@ const InternshipTraining = ({ experiences = defaultExperiences }) => {
           Internships &amp; training
         </h3>
         <span className="font-hand text-xl text-[#bc4420] dark:text-[#e07b4e] -rotate-1">
-          (the certificates are real, promise)
+          A few things I&apos;ve worked on
         </span>
       </div>
 
-      <div>
+      <div className="relative ml-1 border-l border-[#bc4420]/40 dark:border-[#e07b4e]/40">
         {experiences.map((exp, i) => (
           <motion.div
             key={i}
@@ -49,16 +49,18 @@ const InternshipTraining = ({ experiences = defaultExperiences }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-7 border-t border-[#ddd2bd] dark:border-[#3b332a] last:border-b group"
+          className="group relative grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-7 pl-6 md:pl-8"
           >
-            <div className="md:col-span-2">
-              <span className="font-label text-[11px] text-[#6f6455] dark:text-[#a79b89]">{exp.duration}</span>
-            </div>
-            <div className="md:col-span-10">
+            <span
+              aria-hidden="true"
+              className="absolute -left-[5px] top-8 h-2.5 w-2.5 rounded-full bg-[#bc4420] ring-4 ring-[#f6f1e7] dark:bg-[#e07b4e] dark:ring-[#171310]"
+            />
+          <div className="md:col-span-12">
               <h4 className="font-display text-xl font-semibold text-[#211a13] dark:text-[#ede5d6]">
                 {exp.role}
                 <span className="text-[#bc4420] dark:text-[#e07b4e]"> · {exp.company}</span>
               </h4>
+            <span className="mt-1 block font-label text-[11px] text-[#6f6455] dark:text-[#a79b89]">{exp.duration}</span>
               <p className="mt-2 text-[15px] leading-relaxed text-[#6f6455] dark:text-[#a79b89] max-w-2xl">
                 {exp.description}
               </p>

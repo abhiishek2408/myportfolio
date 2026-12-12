@@ -12,10 +12,11 @@ const projects = [
     category: 'Full-stack web app',
     tech: ['React', 'Node.js', 'Express', 'MongoDB'],
     description:
-      'A news platform where readers browse by category and search headlines without the page reloading every two seconds. Built the API and the interface, end to end.',
+      'A React news platform with category filters, headline search and pagination. I built the interface and the API using Node.js, Express and MongoDB.',
     hardestPart:
-      'Making category filters, search and pagination agree with each other — the state juggling took longer than the actual pages.',
+      'Keeping category filters, search results and pagination in sync.',
     image: newsWeb,
+    glow: 'from-sky-400 via-blue-600 to-cyan-200',
     github: 'https://github.com/abhiishek2408/online-news-platform',
     repo: 'github.com/abhiishek2408/online-news-platform',
   },
@@ -24,10 +25,11 @@ const projects = [
     category: 'Restaurant management',
     tech: ['React', 'PHP', 'MySQL'],
     description:
-      'Billing and order management for a small restaurant setup — tables, orders, bills, and an admin dashboard to see the day at a glance instead of in a register book.',
+      'A restaurant management app for handling tables, orders and bills, with an admin dashboard for a quick view of daily activity.',
     hardestPart:
-      'Getting the billing maths to match everywhere: cart, printed bill and dashboard had to show the same numbers, always.',
+      'Making sure order totals matched across the cart, bill and dashboard.',
     image: RestroWeb,
+    glow: 'from-amber-300 via-orange-500 to-rose-500',
     github: 'https://github.com/abhiishek2408/Restaurant-Management-System-MERN-Stack',
     repo: 'github.com/abhiishek2408/Restaurant-Management-System-MERN-Stack',
   },
@@ -36,10 +38,11 @@ const projects = [
     category: 'Mobile app · React Native',
     tech: ['React Native', 'Express', 'Node.js'],
     description:
-      'A puzzle app for school kids — short, friendly games meant to make you stop and actually think instead of just tapping fast.',
+      'A React Native puzzle app for school students, built around short games that encourage problem-solving.',
     hardestPart:
-      'Designing puzzles a kid can finish but still feels clever about. React Native gestures fought back more than once.',
+      'Finding the right difficulty for each puzzle and making the touch gestures work as expected.',
     image: PuzzleApp,
+    glow: 'from-violet-500 via-fuchsia-500 to-cyan-300',
     github: 'https://github.com/abhiishek2408/EduzzleApp-React-Native',
     repo: 'github.com/abhiishek2408/EduzzleApp-React-Native',
   },
@@ -48,10 +51,11 @@ const projects = [
     category: 'Library management',
     tech: ['Laravel', 'Blade', 'MySQL'],
     description:
-      'A library system with separate roles for librarian and students — issuing, returning, and knowing exactly who has which book right now.',
+      'A Laravel library system with separate librarian and student roles. It tracks book issues, returns and due dates.',
     hardestPart:
-      'Issue/return tracking with due dates. "Who has this book, and since when?" had to be answerable in one click.',
+      'Keeping issue and return records clear, including who borrowed each book and when it is due.',
     image: Lms,
+    glow: 'from-red-500 via-rose-700 to-orange-400',
     github: 'https://github.com/abhiishek2408/Library-management-system',
     repo: 'github.com/abhiishek2408/Library-management-system',
   },
@@ -90,19 +94,25 @@ const Projects = () => {
             >
               {/* screenshot in a plain browser frame */}
               <div className={i % 2 === 1 ? 'lg:order-2' : ''}>
-                <div className="rounded-lg overflow-hidden border border-[#ddd2bd] dark:border-[#3b332a] bg-white dark:bg-[#211b16] shadow-[0_12px_32px_rgba(33,26,19,0.08)] group">
-                  <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#e7ddc9] dark:border-[#3b332a]">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#d8cbb0] dark:bg-[#4a4238]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#d8cbb0] dark:bg-[#4a4238]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#d8cbb0] dark:bg-[#4a4238]" />
-                    <span className="ml-2 text-[11px] font-mono text-[#6f6455] dark:text-[#a79b89] truncate">{project.repo}</span>
-                  </div>
-                  <div className="overflow-hidden">
-                    <img
-                      src={project.image}
-                      alt={`${project.title} screenshot`}
-                      className="w-full h-64 sm:h-72 object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                    />
+                <div className="relative isolate group">
+                  <div
+                    aria-hidden="true"
+                    className={`absolute -inset-1 rounded-[1rem] bg-gradient-to-br ${project.glow} opacity-0 blur-[1px] transition-opacity duration-500 group-hover:opacity-100`}
+                  />
+                  <div className="relative z-10 rounded-lg overflow-hidden border border-[#ddd2bd] dark:border-[#3b332a] bg-white dark:bg-[#211b16] shadow-[0_12px_32px_rgba(33,26,19,0.08)] transition-transform duration-500 ease-out group-hover:scale-[0.86] group-hover:shadow-[0_18px_40px_rgba(33,26,19,0.28)]">
+                    <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#e7ddc9] dark:border-[#3b332a]">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#d8cbb0] dark:bg-[#4a4238]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#d8cbb0] dark:bg-[#4a4238]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#d8cbb0] dark:bg-[#4a4238]" />
+                      <span className="ml-2 text-[11px] font-mono text-[#6f6455] dark:text-[#a79b89] truncate">{project.repo}</span>
+                    </div>
+                    <div className="overflow-hidden">
+                      <img
+                        src={project.image.src}
+                        alt={`${project.title} screenshot`}
+                        className="block w-full h-64 sm:h-72 object-cover"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -154,7 +164,7 @@ const Projects = () => {
           transition={{ duration: 0.5 }}
           className="mt-10 text-center text-[15px] text-[#6f6455] dark:text-[#a79b89]"
         >
-          More experiments and half-finished ideas live on{' '}
+          You can find more projects and experiments on{' '}
           <a
             href="https://github.com/abhiishek2408"
             target="_blank"

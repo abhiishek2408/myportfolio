@@ -9,6 +9,7 @@ import Workflow from './components/Workflow';
 import Contact from './components/Contact';
 import Blog from './components/Blog';
 import Footer from './components/Footer';
+import CustomCursor from './components/CustomCursor';
 import './App.css';
 
 import { FaArrowUp } from 'react-icons/fa';
@@ -34,6 +35,7 @@ function MyPortfolio() {
         <section id="contact"><Contact /></section>
       </main>
       <Footer />
+      <CustomCursor />
 
       <motion.button
         initial={{ opacity: 0 }}

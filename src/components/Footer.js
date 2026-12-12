@@ -10,12 +10,12 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-10">
           <div>
             <p className="font-display text-4xl sm:text-5xl font-semibold leading-tight">
-              Let&apos;s build something
+              Have a project
               <br />
-              <span className="italic text-[#e07b4e]">useful.</span>
+              <span className="italic text-[#e07b4e]">in mind?</span>
             </p>
             <p className="font-hand text-2xl text-[#a79b89] mt-4 -rotate-1 origin-left">
-              (or just talk cricket, that works too)
+              I&apos;d be glad to hear about it.
             </p>
           </div>
 
@@ -74,7 +74,7 @@ const Footer = () => {
             © {currentYear} Abhishek Yadav <span aria-hidden="true">·</span> Ghazipur, UP
             <FaArrowRight className="text-[10px] text-[#e07b4e]" aria-label="to" /> Punjab
           </p>
-          <p className="font-hand text-lg text-[#a79b89]">built with React, debugged with patience</p>
+          <p className="font-hand text-lg text-[#a79b89]">Designed and built by Abhishek Yadav</p>
         </div>
       </div>
     </footer>

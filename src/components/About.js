@@ -1,12 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GiCricketBat } from 'react-icons/gi';
 import {
   SiC, SiCplusplus, SiJavascript, SiPhp, SiHtml5, SiCss3, SiReact, SiAngular,
   SiNodedotjs, SiExpress, SiLaravel, SiDjango, SiMysql, SiPostgresql, SiMongodb,
   SiGit, SiDocker, SiPostman, SiFigma, SiFramer, SiCanva,
 } from 'react-icons/si';
-import { FaJava, FaArrowRight } from 'react-icons/fa';
+import { FaJava, FaLightbulb, FaMobileAlt, FaPalette, FaPenNib } from 'react-icons/fa';
 import InternshipTraining from './InternshipTraining';
 
 const toolbox = [
@@ -52,14 +51,54 @@ const toolbox = [
       { name: 'Postman', icon: <SiPostman className="text-[#ff6c37]" /> },
       { name: 'Figma', icon: <SiFigma className="text-[#a259ff]" /> },
       { name: 'Framer / Canva', icon: <span className="flex"><SiFramer className="text-[#211a13] dark:text-white" /><SiCanva className="text-[#00c4cc] -ml-1" /></span> },
+      { name: 'Graphic Design', icon: <FaPalette className="text-[#e07b4e]" /> },
+      { name: 'UI Design', icon: <SiFigma className="text-[#a259ff]" /> },
+      { name: 'UX Design', icon: <FaLightbulb className="text-[#d4a017]" /> },
+      { name: 'Logo Design', icon: <FaPenNib className="text-[#bc4420]" /> },
+      { name: 'App Design', icon: <FaMobileAlt className="text-[#149eca]" /> },
     ],
   },
 ];
 
+const toolboxItems = toolbox.flatMap((section) => section.items);
+const toolboxRows = [
+  toolboxItems.slice(0, Math.ceil(toolboxItems.length / 2)),
+  toolboxItems.slice(Math.ceil(toolboxItems.length / 2)),
+];
+
+const ToolboxMarqueeRow = ({ items, reverse = false }) => (
+  <div
+    className="toolbox-marquee"
+    role="list"
+    aria-label={reverse ? 'Second toolbox row' : 'First toolbox row'}
+  >
+    <div className={`toolbox-marquee-track${reverse ? ' toolbox-marquee-track--reverse' : ''}`}>
+      {[0, 1].map((copy) => (
+        <div
+          key={copy}
+          className="toolbox-marquee-set"
+          aria-hidden={copy === 1 ? 'true' : undefined}
+        >
+          {items.map((item) => (
+            <span
+              key={item.name}
+              role="listitem"
+              className="inline-flex shrink-0 items-center gap-2 px-3 py-2 rounded-lg border border-[#ddd2bd] dark:border-[#3b332a] bg-white dark:bg-[#211b16] text-sm text-[#4a4238] dark:text-[#cbc1ae] shadow-sm"
+            >
+              <span className="text-lg leading-none">{item.icon}</span>
+              {item.name}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
 const education = [
-  { years: '2022 — 2026', title: 'B.Tech, Computer Science', place: 'Lovely Professional University', note: 'Full-stack development, DSA, databases — and a lot of late-night debugging in the hostel.' },
-  { years: '2019 — 2021', title: 'Senior Secondary (XII)', place: 'Glenhill School', note: 'Maths, Physics, Chemistry. The maths part turned out to be useful.' },
-  { years: '2017 — 2019', title: 'Secondary School (X)', place: 'Glenhill School', note: 'General education, and where the "first computer" story started.' },
+  { years: '2022 — 2026', title: 'B.Tech, Computer Science', place: 'Lovely Professional University', note: 'Graduated in 2026; focused on software development, data structures and databases.' },
+  { years: '2019 — 2021', title: 'Senior Secondary (XII)', place: 'Glenhill School', note: 'Studied Mathematics, Physics and Chemistry.' },
+  { years: '2017 — 2019', title: 'Secondary School (X)', place: 'Glenhill School', note: 'Completed secondary school at Glenhill School.' },
 ];
 
 const About = () => {
@@ -79,7 +118,7 @@ const About = () => {
               A little about me
             </h2>
           </div>
-          <span className="font-hand text-2xl text-[#6f6455] dark:text-[#a79b89] -rotate-2">(the short, honest version)</span>
+          <span className="font-hand text-2xl text-[#6f6455] dark:text-[#a79b89] -rotate-2">B.Tech CSE graduate · LPU ’26</span>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -89,44 +128,28 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
-            className="lg:col-span-6"
+            className="lg:col-span-5"
           >
             <div className="space-y-5 text-[17px] leading-relaxed text-[#4a4238] dark:text-[#cbc1ae]">
               <p>
-                I&apos;m from <strong className="text-[#211a13] dark:text-[#ede5d6] font-semibold">Ghazipur, Uttar Pradesh</strong>, and
-                I&apos;m finishing my B.Tech in Computer Science at LPU this year. My way into coding was
-                pretty ordinary — C in first year, a few broken React apps, then slowly figuring out
-                how the backend actually works.
+                I&apos;m from <strong className="text-[#211a13] dark:text-[#ede5d6] font-semibold">Ghazipur, Uttar Pradesh</strong>,
+                and I completed my B.Tech in Computer Science at LPU in 2026. I started with C, then
+                moved on to React and learned how the pieces of a full-stack app fit together.
               </p>
               <p>
-                These days I build full-stack apps end to end: a news platform, a restaurant billing
-                system, a library manager. Nothing fancy — just software that solves one specific
-                person&apos;s specific headache. Honestly, that&apos;s my favourite kind.
+                I&apos;ve built a React Native puzzle app, a news platform, a restaurant billing
+                system and a library manager. These projects have given me practice connecting
+                interfaces, application logic and data across web and mobile.
               </p>
               <p>
-                I like the unglamorous parts of the job: naming things well, writing down what broke
-                and why, and leaving code the next person (usually future me) can understand.
+                I try to keep my code clear and leave notes when I run into a problem, so it&apos;s
+                easier to understand when I come back to it.
               </p>
-            </div>
-
-            {/* currently note */}
-            <div className="mt-10 border-2 border-dashed border-[#cbbb9d] dark:border-[#3b332a] rounded-lg p-6 bg-white/70 dark:bg-[#211b16]/60">
-              <p className="font-label text-[11px] text-[#bc4420] dark:text-[#e07b4e] mb-4">Right now</p>
-              <ul className="space-y-3 text-[15px] text-[#4a4238] dark:text-[#cbc1ae]">
-                <li className="flex gap-3">
-                  <FaArrowRight className="text-[#bc4420] dark:text-[#e07b4e] text-[11px] mt-1.5 shrink-0" />
-                  Final-year projects and placement prep at LPU
-                </li>
-                <li className="flex gap-3">
-                  <FaArrowRight className="text-[#bc4420] dark:text-[#e07b4e] text-[11px] mt-1.5 shrink-0" />
-                  Going deeper into how systems scale (and fail)
-                </li>
-                <li className="flex gap-3 items-start">
-                  <FaArrowRight className="text-[#bc4420] dark:text-[#e07b4e] text-[11px] mt-1.5 shrink-0" />
-                  Cricket on weekends
-                  <GiCricketBat className="text-lg text-[#6f6455] dark:text-[#a79b89] shrink-0" />
-                </li>
-              </ul>
+              <p>
+                Since graduating in 2026, I&apos;ve been building my skills in how applications handle
+                growth and failure, and how to make them easier to maintain. Away from my laptop, I
+                usually spend weekends playing cricket.
+              </p>
             </div>
           </motion.div>
 
@@ -136,33 +159,24 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="lg:col-span-6"
+            className="lg:col-span-7"
           >
-            <div className="rounded-lg border border-[#ddd2bd] dark:border-[#3b332a] bg-white dark:bg-[#211b16] p-7 shadow-[0_10px_30px_rgba(33,26,19,0.06)]">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-7">
-                <h3 className="font-display text-2xl font-semibold text-[#211a13] dark:text-[#ede5d6]">My toolbox</h3>
-                <span className="font-hand text-xl text-[#bc4420] dark:text-[#e07b4e] -rotate-1">only things I&apos;ve actually used</span>
+            <div className="rounded-xl border border-[#ddd2bd] dark:border-[#3b332a] bg-white dark:bg-[#211b16] p-5 sm:p-6 shadow-[0_10px_30px_rgba(33,26,19,0.06)]">
+              <div className="flex flex-wrap items-end justify-between gap-3 mb-6 pb-5 border-b border-dashed border-[#ddd2bd] dark:border-[#3b332a]">
+                <div>
+                  <p className="font-label text-[9px] text-[#bc4420] dark:text-[#e07b4e] mb-1">My stack</p>
+                  <h3 className="font-display text-2xl font-semibold text-[#211a13] dark:text-[#ede5d6]">My toolbox</h3>
+                </div>
+                <span className="font-hand text-lg text-[#bc4420] dark:text-[#e07b4e] -rotate-1">
+                  Used in my projects
+                </span>
               </div>
-              <div className="space-y-6">
-                {toolbox.map((section) => (
-                  <div key={section.group}>
-                    <p className="font-label text-[10px] text-[#6f6455] dark:text-[#a79b89] mb-3">{section.group}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {section.items.map((item) => (
-                        <span
-                          key={item.name}
-                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-[#ddd2bd] dark:border-[#3b332a] text-sm text-[#4a4238] dark:text-[#cbc1ae] hover:border-[#bc4420] hover:text-[#bc4420] dark:hover:text-[#e07b4e] transition-colors cursor-default"
-                        >
-                          <span className="text-base leading-none">{item.icon}</span>
-                          {item.name}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
+              <div className="space-y-3">
+                <ToolboxMarqueeRow items={toolboxRows[0]} />
+                <ToolboxMarqueeRow items={toolboxRows[1]} reverse />
               </div>
-              <p className="mt-7 pt-5 border-t border-dashed border-[#ddd2bd] dark:border-[#3b332a] text-sm text-[#6f6455] dark:text-[#a79b89] italic">
-                …and whatever the project needs next. Learning that on the job is half the fun.
+              <p className="mt-5 pt-4 border-t border-dashed border-[#ddd2bd] dark:border-[#3b332a] text-sm text-[#6f6455] dark:text-[#a79b89] italic">
+                I add to this list as I work on new projects.
               </p>
             </div>
           </motion.div>
@@ -174,7 +188,7 @@ const About = () => {
         {/* education */}
         <div className="mt-20">
           <h3 className="font-display text-3xl font-semibold text-[#211a13] dark:text-[#ede5d6] mb-8">Education</h3>
-          <div>
+          <div className="relative ml-1 border-l border-[#bc4420]/40 dark:border-[#e07b4e]/40">
             {education.map((edu, i) => (
               <motion.div
                 key={i}
@@ -182,16 +196,18 @@ const About = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, ease: 'easeOut' }}
-                className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-7 border-t border-[#ddd2bd] dark:border-[#3b332a] last:border-b"
+                className="relative grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-7 pl-6 md:pl-8"
               >
-                <div className="md:col-span-2">
-                  <span className="font-label text-[11px] text-[#6f6455] dark:text-[#a79b89]">{edu.years}</span>
-                </div>
-                <div className="md:col-span-10">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[5px] top-8 h-2.5 w-2.5 rounded-full bg-[#bc4420] ring-4 ring-[#f6f1e7] dark:bg-[#e07b4e] dark:ring-[#171310]"
+                />
+                <div className="md:col-span-12">
                   <h4 className="font-display text-xl font-semibold text-[#211a13] dark:text-[#ede5d6]">
                     {edu.title}
                     <span className="text-[#bc4420] dark:text-[#e07b4e]"> · {edu.place}</span>
                   </h4>
+                  <span className="mt-1 block font-label text-[11px] text-[#6f6455] dark:text-[#a79b89]">{edu.years}</span>
                   <p className="mt-2 text-[15px] leading-relaxed text-[#6f6455] dark:text-[#a79b89] max-w-2xl">{edu.note}</p>
                 </div>
               </motion.div>

@@ -40,8 +40,8 @@ const Contact = () => {
             Say hello
           </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-[#6f6455] dark:text-[#a79b89] max-w-xl">
-            An internship, a project idea, or just want to talk cricket over chai?
-            My inbox is open — I usually reply within a day, usually after classes.
+            Have a question about my work, an internship opportunity or a project idea?
+            Send me a message and I&apos;ll get back to you, usually within a day.
           </p>
         </motion.div>
 
@@ -54,7 +54,7 @@ const Contact = () => {
             transition={{ duration: 0.55 }}
             className="lg:col-span-5"
           >
-            <div>
+            <div className="flex h-full flex-col rounded-lg border border-[#ddd2bd] dark:border-[#3b332a] bg-white dark:bg-[#211b16] p-5 sm:p-7 shadow-[0_10px_30px_rgba(33,26,19,0.06)]">
               {contactItems.map((item) => {
                 const inner = (
                   <>
@@ -83,7 +83,7 @@ const Contact = () => {
                   </div>
                 );
               })}
-              <div className="py-5 border-t border-b border-[#ddd2bd] dark:border-[#3b332a] flex items-center gap-2.5">
+              <div className="mt-auto py-5 border-t border-b border-[#ddd2bd] dark:border-[#3b332a] flex items-center gap-2.5">
                 <a
                   href="https://github.com/abhiishek2408"
                   target="_blank"
@@ -103,7 +103,7 @@ const Contact = () => {
                   <FaLinkedinIn />
                 </a>
                 <span className="inline-flex items-center gap-1.5 font-hand text-xl text-[#bc4420] dark:text-[#e07b4e] ml-2 -rotate-1">
-                  pick whichever you like <FaArrowDown className="text-xs" />
+                  Find me online <FaArrowDown className="text-xs" />
                 </span>
               </div>
             </div>
@@ -125,7 +125,7 @@ const Contact = () => {
                 Or drop a message
               </p>
               <p className="text-sm text-[#6f6455] dark:text-[#a79b89] mb-8">
-                This opens your mail app with everything filled in — nothing gets lost in a form void.
+                Your email app will open with your message and contact details filled in.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
