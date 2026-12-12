@@ -133,22 +133,11 @@ const About = () => {
             <div className="space-y-5 text-[17px] leading-relaxed text-[#4a4238] dark:text-[#cbc1ae]">
               <p>
                 I&apos;m from <strong className="text-[#211a13] dark:text-[#ede5d6] font-semibold">Ghazipur, Uttar Pradesh</strong>,
-                and I completed my B.Tech in Computer Science at LPU in 2026. I started with C, then
-                moved on to React and learned how the pieces of a full-stack app fit together.
+                and completed my B.Tech in Computer Science at LPU in 2026.
               </p>
               <p>
-                I&apos;ve built a React Native puzzle app, a news platform, a restaurant billing
-                system and a library manager. These projects have given me practice connecting
-                interfaces, application logic and data across web and mobile.
-              </p>
-              <p>
-                I try to keep my code clear and leave notes when I run into a problem, so it&apos;s
-                easier to understand when I come back to it.
-              </p>
-              <p>
-                Since graduating in 2026, I&apos;ve been building my skills in how applications handle
-                growth and failure, and how to make them easier to maintain. Away from my laptop, I
-                usually spend weekends playing cricket.
+                I build full-stack web and React Native apps, with experience in frontend,
+                backend, databases and application architecture.
               </p>
             </div>
           </motion.div>
