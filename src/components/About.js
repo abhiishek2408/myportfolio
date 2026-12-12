@@ -111,7 +111,7 @@ const About = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="flex flex-wrap items-end justify-between gap-4 mb-12"
+          className="flex flex-wrap items-end justify-between gap-4 mb-8"
         >
           <div>
             <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#211a13] dark:text-[#ede5d6]">
@@ -121,7 +121,7 @@ const About = () => {
           <span className="font-hand text-2xl text-[#6f6455] dark:text-[#a79b89] -rotate-2">B.Tech CSE graduate · LPU ’26</span>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-6">
           {/* story */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -130,7 +130,7 @@ const About = () => {
             transition={{ duration: 0.55 }}
             className="lg:col-span-12"
           >
-            <div className="w-full space-y-5 text-[17px] leading-relaxed text-left text-[#4a4238] dark:text-[#cbc1ae]">
+            <div className="w-full space-y-3 text-[17px] leading-relaxed text-left text-[#4a4238] dark:text-[#cbc1ae]">
               <p>
                 I&apos;m from <strong className="text-[#211a13] dark:text-[#ede5d6] font-semibold">Ghazipur, Uttar Pradesh</strong>,
                 and completed my B.Tech in Computer Science at LPU in 2026.
