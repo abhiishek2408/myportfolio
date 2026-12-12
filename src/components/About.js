@@ -130,7 +130,7 @@ const About = () => {
             transition={{ duration: 0.55 }}
             className="lg:col-span-12"
           >
-            <div className="max-w-3xl space-y-5 text-[17px] leading-relaxed text-[#4a4238] dark:text-[#cbc1ae]">
+            <div className="w-full space-y-5 text-[17px] leading-relaxed text-justify text-[#4a4238] dark:text-[#cbc1ae]">
               <p>
                 I&apos;m from <strong className="text-[#211a13] dark:text-[#ede5d6] font-semibold">Ghazipur, Uttar Pradesh</strong>,
                 and completed my B.Tech in Computer Science at LPU in 2026.
@@ -154,7 +154,7 @@ const About = () => {
               <div className="flex flex-wrap items-end justify-between gap-3 mb-6 pb-5 border-b border-dashed border-[#ddd2bd] dark:border-[#3b332a]">
                 <div>
                   <p className="font-label text-[9px] text-[#bc4420] dark:text-[#e07b4e] mb-1">My stack</p>
-                  <h3 className="font-display text-2xl font-semibold text-[#211a13] dark:text-[#ede5d6]">My toolbox</h3>
+                  <h3 className="font-display text-2xl font-semibold text-[#211a13] dark:text-[#ede5d6]">What I build with</h3>
                 </div>
                 <span className="font-hand text-lg text-[#bc4420] dark:text-[#e07b4e] -rotate-1">
                   Used in my projects
