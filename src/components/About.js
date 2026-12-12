@@ -130,7 +130,7 @@ const About = () => {
             transition={{ duration: 0.55 }}
             className="lg:col-span-12"
           >
-            <div className="w-full space-y-5 text-[17px] leading-relaxed text-justify text-[#4a4238] dark:text-[#cbc1ae]">
+            <div className="w-full space-y-5 text-[17px] leading-relaxed text-left text-[#4a4238] dark:text-[#cbc1ae]">
               <p>
                 I&apos;m from <strong className="text-[#211a13] dark:text-[#ede5d6] font-semibold">Ghazipur, Uttar Pradesh</strong>,
                 and completed my B.Tech in Computer Science at LPU in 2026.
