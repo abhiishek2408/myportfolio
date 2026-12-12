@@ -128,9 +128,9 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
-            className="lg:col-span-5"
+            className="lg:col-span-12"
           >
-            <div className="space-y-5 text-[17px] leading-relaxed text-[#4a4238] dark:text-[#cbc1ae]">
+            <div className="max-w-3xl space-y-5 text-[17px] leading-relaxed text-[#4a4238] dark:text-[#cbc1ae]">
               <p>
                 I&apos;m from <strong className="text-[#211a13] dark:text-[#ede5d6] font-semibold">Ghazipur, Uttar Pradesh</strong>,
                 and completed my B.Tech in Computer Science at LPU in 2026.
@@ -148,7 +148,7 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="lg:col-span-7"
+            className="lg:col-span-12"
           >
             <div className="rounded-xl border border-[#ddd2bd] dark:border-[#3b332a] bg-white dark:bg-[#211b16] p-5 sm:p-6 shadow-[0_10px_30px_rgba(33,26,19,0.06)]">
               <div className="flex flex-wrap items-end justify-between gap-3 mb-6 pb-5 border-b border-dashed border-[#ddd2bd] dark:border-[#3b332a]">
